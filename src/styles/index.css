@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+/*
+ * CWP Events uses the CodeWithPurpose palette (warm paper, ink, moss, small leaf-green accents)
+ * and its type pairing: Fraunces for display, Archivo for body and controls, Spline Sans Mono for
+ * labels. Layout is editorial, after the Awwwards "Where Opportunity Takes Root" style: grainy
+ * paper, huge centred high-contrast serif titles with photos collaged over them, centred serif
+ * copy, lots of air.
+ */
+@theme {
+  --font-sans: "Archivo Variable", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, Menlo, monospace;
+
+  /* From codewithpurpose.org */
+  --color-cream: #fcf4e8;
+  --color-paper: #fffbf5;
+  --color-ink: #15120c;
+  --color-soft: #4f483d;
+  --color-quiet: #6b6255;
+  --color-forest: #397554;
+  --color-moss: #2a5038;
+  --color-night: #1e3c2c;
+  --color-sand: #f1e7d6;
+  /* Radix Grass, for small leaf-green accents */
+  --color-fern: #2a7e3b;
+  --color-leaf: #b2ddb5;
+  --color-leaf-wash: #e9f6e9;
+  --color-line: rgb(30 60 44 / 0.14);
+  --color-line-dark: rgb(252 244 232 / 0.16);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  /* Paper grain over everything, very faint. Decorative and never clickable. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  .cb-dark :focus-visible {
+    outline-color: var(--color-leaf);
+  }
+
+  ::selection {
+    background: var(--color-leaf);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* The page column: centred, with gutters that grow on wider screens. */
+  .cb-wrap {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .cb-wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Headlines: Fraunces, sentence case, tight but readable. <em> turns italic for an accent. */
+  .cb-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 480;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .cb-display em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Page titles: very large, all caps, high-contrast Fraunces at its biggest optical size. */
+  .cb-title {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 144;
+    font-weight: 380;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .cb-title em {
+    font-style: italic;
+    font-weight: 340;
+  }
+
+  /* Centred serif copy for intros and statements. */
+  .cb-serif {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 24;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  /* Three small squares in CWP colours, under the logo and as section marks. */
+  .cb-squares {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+
+  .cb-squares > span {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  /* Scroll cue: a thin vertical line with a dot at each end. */
+  .cb-cue {
+    position: relative;
+    width: 1px;
+    height: 4.5rem;
+    margin-inline: auto;
+    background: var(--color-ink);
+  }
+
+  .cb-cue::before,
+  .cb-cue::after {
+    content: "";
+    position: absolute;
+    left: -2.5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-ink);
+  }
+
+  .cb-cue::before {
+    top: -3px;
+  }
+
+  .cb-cue::after {
+    bottom: -3px;
+  }
+
+  /* Fades content up as it scrolls into view (see Reveal). */
+  .cb-reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .cb-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Short meta lines and small headings in the body face. */
+  .cb-caps {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+
+  /* Small mono labels above sections: "02 / Hackathon". */
+  .cb-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .cb-pill {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: 9999px;
+    border: 1.5px solid transparent;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.12s;
+  }
+
+  .cb-pill:active {
+    transform: scale(0.97);
+  }
+
+  /* Primary action: CWP moss on light surfaces, leaf green on dark ones. */
+  .cb-pill-leaf {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+
+  .cb-pill-leaf:hover {
+    background: var(--color-moss);
+  }
+
+  .cb-dark .cb-pill-leaf {
+    background: var(--color-leaf);
+    color: var(--color-night);
+  }
+
+  .cb-dark .cb-pill-leaf:hover {
+    background: var(--color-paper);
+  }
+
+  .cb-pill-ink {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  .cb-pill-ink:hover {
+    background: var(--color-forest);
+  }
+
+  .cb-pill-line {
+    border-color: rgb(21 18 12 / 0.25);
+  }
+
+  .cb-pill-line:hover {
+    border-color: var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  .cb-dark .cb-pill-line {
+    border-color: rgb(252 244 232 / 0.35);
+  }
+
+  .cb-dark .cb-pill-line:hover {
+    border-color: var(--color-leaf);
+    background: transparent;
+    color: var(--color-leaf);
+  }
+
+  /* Filter toggles: an outline pill, filled when on. */
+  .cb-pill[aria-pressed="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  /* Small rounded fact chips: "Ages 13+". */
+  .cb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    background: var(--color-sand);
+    color: var(--color-soft);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .cb-chip-leaf {
+    background: var(--color-leaf-wash);
+    color: var(--color-fern);
+  }
+
+  .cb-dark .cb-chip {
+    background: rgb(252 244 232 / 0.1);
+    color: var(--color-cream);
+  }
+
+  .cb-dark .cb-chip-leaf {
+    background: var(--color-leaf);
+    color: var(--color-night);
+  }
+
+  /* Rounded surfaces: image panels, fact cards, dark bands inside the column. */
+  .cb-panel {
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+
+  /* Name strip under an image: "02  Show what you made". */
+  .cb-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .cb-rule {
+    border-top: 1px dashed var(--color-line);
+  }
+
+  .cb-dark .cb-rule,
+  .cb-dark.cb-rule {
+    border-color: var(--color-line-dark);
+  }
+
+  /* List rows (steps, page index): text slides and turns green on hover. */
+  .cb-row-link .cb-row-text {
+    transition: color 0.2s, transform 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .cb-row-link:hover .cb-row-text {
+    color: var(--color-forest);
+    transform: translateX(0.35rem);
+  }
+
+  .cb-dark .cb-row-link:hover .cb-row-text {
+    color: var(--color-leaf);
+  }
+
+  /* Image tiles gain a little saturation and scale on hover. */
+  .cb-photo img {
+    filter: saturate(0.9);
+    transition: filter 0.3s, transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .cb-photo:hover img {
+    filter: saturate(1.05);
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cb-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .cb-pill:active,
+    .cb-row-link:hover .cb-row-text,
+    .cb-photo:hover img {
+      transform: none;
+    }
+  }
+}
