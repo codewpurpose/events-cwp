@@ -79,7 +79,9 @@ describe('formatLocalTime', () => {
 
   test('returns null when the visitor is already on Pacific time', () => {
     expect(formatLocalTime(timed, 'America/Los_Angeles')).toBeNull()
-    expect(formatLocalTime(timed, 'America/Vancouver')).toBeNull()
+    // Not Vancouver: newer time-zone data keeps British Columbia on daylight time year-round
+    // from late 2026, so in December it is an hour off Los Angeles and rightly gets a local time.
+    expect(formatLocalTime(timed, 'America/Tijuana')).toBeNull()
   })
 
   test('returns null for all-day events, undated events and unknown zones', () => {
