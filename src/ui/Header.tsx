@@ -2,7 +2,8 @@ import { useState, type KeyboardEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { NAV_LINKS, ROUTES } from '@/lib/routes'
 import { SITE } from '@/lib/site'
-import { DiscordIcon, CwpMark } from './icons'
+import { CwpMark } from './icons'
+import { SocialLinks } from './SocialLinks'
 import { Squares } from './Squares'
 
 function MenuIcon({ open }: { readonly open: boolean }) {
@@ -14,7 +15,7 @@ function MenuIcon({ open }: { readonly open: boolean }) {
 }
 
 /**
- * A quiet top bar: Discord on the left, the CWP mark centred, a round Menu button on the right
+ * A quiet top bar: Discord, Instagram and interest-form icons on the left, the CWP mark centred, a round Menu button on the right
  * that opens a full-screen page list.
  */
 export function Header() {
@@ -31,17 +32,7 @@ export function Header() {
     <>
     <header className="sticky top-0 z-40 bg-cream/85 backdrop-blur-md" onKeyDown={closeOnEscape}>
       <div className="cb-wrap grid h-16 grid-cols-[1fr_auto_1fr] items-center">
-        <a
-          href={SITE.discordUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 justify-self-start text-[0.8rem] font-semibold tracking-[0.06em] uppercase text-soft transition-colors hover:text-forest"
-        >
-          <DiscordIcon className="h-4 w-4" />
-          <span className="hidden sm:inline">Join Discord</span>
-          <span className="sr-only sm:hidden">Join Discord</span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <SocialLinks className="justify-self-start" />
         <Link to={ROUTES.home} aria-label="CWP Events home" className="flex flex-col items-center gap-1 text-ink">
           <CwpMark className="h-6 w-auto" />
           <Squares />
