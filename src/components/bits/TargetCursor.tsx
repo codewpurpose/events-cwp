@@ -36,7 +36,7 @@ const spring = (state: Spring, goal: number, stiffness: number, damping: number,
 };
 
 const resolveElement = (value: TargetCursorProps['container']): HTMLElement | null =>
-  (value && 'current' in value ? value.current : value) || null;
+  value instanceof HTMLElement ? value : value?.current ?? null;
 
 const TargetCursor = ({
   targetSelector = '.cursor-target',

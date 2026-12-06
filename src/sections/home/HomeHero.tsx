@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { motion } from 'motion/react'
 import { BinaryField } from '@/components/BinaryField'
 import { Magnetic, Rotate } from '@/components/Fx'
@@ -83,12 +83,12 @@ export function HomeHero({ dateLine }: HomeHeroProps) {
         <div className="mt-7 flex flex-wrap justify-center gap-2">
           <InterestButton />
           <Magnetic>
-            <Link to={ROUTES.hackathon} className="cb-pill cb-pill-leaf" data-cursor-label="Hackathon">
+            <Link href={ROUTES.hackathon} className="cb-pill cb-pill-leaf" data-cursor-label="Hackathon">
               See the hackathon <span aria-hidden="true">→</span>
             </Link>
           </Magnetic>
           <Magnetic>
-            <Link to={ROUTES.events} className="cb-pill cb-pill-line" data-cursor-label="Events">
+            <Link href={ROUTES.events} className="cb-pill cb-pill-line" data-cursor-label="Events">
               Upcoming events
             </Link>
           </Magnetic>

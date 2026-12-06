@@ -1,3 +1,5 @@
+import { publicPath } from './publicPath'
+
 /**
  * Stills from CodeWithPurpose's own 3D shorts, exported to public/img/renders as WebP
  * (<name>.webp is 720w, plus -360, -540 and -1080). See docs/research/brand-content.md (e1).
@@ -57,7 +59,7 @@ const CATEGORY_FALLBACK: Readonly<Record<string, RenderName>> = {
 const isRenderName = (value: string): value is RenderName => Object.hasOwn(RENDERS, value)
 
 export const renderSrc = (name: RenderName, width: RenderWidth = 720): string =>
-  `${import.meta.env.BASE_URL}img/renders/${width === 720 ? name : `${name}-${width}`}.webp`
+  publicPath(`img/renders/${width === 720 ? name : `${name}-${width}`}.webp`)
 
 export const renderSrcSet = (name: RenderName): string => WIDTHS.map((w) => `${renderSrc(name, w)} ${w}w`).join(', ')
 
@@ -77,7 +79,7 @@ const LOOPS: ReadonlySet<RenderName> = new Set<RenderName>([
 export const hasLoop = (name: RenderName): boolean => LOOPS.has(name)
 
 export const loopSrc = (name: RenderName, format: 'mp4' | 'webm'): string =>
-  `${import.meta.env.BASE_URL}video/loop-${name}.${format}`
+  publicPath(`video/loop-${name}.${format}`)
 
 /** A reel for a card that cycles: the given loop first, then every other loop once. A render with no loop stays a single still. */
 export function loopReel(first: RenderName): readonly RenderName[] {

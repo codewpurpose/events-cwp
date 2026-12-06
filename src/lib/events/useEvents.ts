@@ -16,7 +16,7 @@ export interface EventsState {
 }
 
 export interface UseEventsOptions {
-  /** Published Google Sheet CSV link. Defaults to VITE_EVENTS_CSV_URL; empty means use the bundled schedule. */
+  /** Published Google Sheet CSV link. Defaults to NEXT_PUBLIC_EVENTS_CSV_URL; empty means use the bundled schedule. */
   readonly url?: string
   readonly timeoutMs?: number
 }
@@ -31,7 +31,7 @@ const SAMPLE_STATE: EventsState = {
 }
 const LOADING_STATE: EventsState = { status: 'loading', source: 'sheet', events: [], error: null }
 const errorState = (error: string): EventsState => ({ status: 'error', source: 'sheet', events: [], error })
-const INVALID_URL_STATE = errorState('The events sheet link must start with https:// (check VITE_EVENTS_CSV_URL).')
+const INVALID_URL_STATE = errorState('The events sheet link must start with https:// (check NEXT_PUBLIC_EVENTS_CSV_URL).')
 
 function isSheetUrl(url: string): boolean {
   const safe = safeUrl(url)
@@ -57,7 +57,7 @@ async function loadSheet(url: string, signal: AbortSignal): Promise<CwpEvent[]> 
  * the bundled schedule, so visitors never see outdated events as if they were current.
  */
 export function useEvents(options: UseEventsOptions = {}): EventsState {
-  const url = (options.url ?? import.meta.env.VITE_EVENTS_CSV_URL ?? '').trim()
+  const url = (options.url ?? process.env.CWP_EVENTS_CSV_URL ?? '').trim()
   const timeoutMs = options.timeoutMs ?? FETCH_TIMEOUT_MS
   const [loaded, setLoaded] = useState<{ url: string; state: EventsState } | null>(null)
 

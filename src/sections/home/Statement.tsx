@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { BlurIn, Count, Shine } from '@/components/Fx'
 import { Parallax, Stagger, StaggerItem } from '@/components/Motion'
 import { RenderMedia } from '@/components/RenderMedia'
@@ -35,7 +35,7 @@ export function Statement() {
             CodeWithPurpose is a student-run nonprofit. Our events happen online in the Discord, so anyone can join from
             anywhere.
           </p>
-          <Link to={ROUTES.hackathon} className="mt-4 inline-block text-[0.95rem] font-semibold text-forest underline underline-offset-4">
+          <Link href={ROUTES.hackathon} className="mt-4 inline-block text-[0.95rem] font-semibold text-forest underline underline-offset-4">
             Read the hackathon details
           </Link>
         </Reveal>

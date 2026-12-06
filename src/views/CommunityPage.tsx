@@ -1,4 +1,6 @@
-import { Link } from 'react-router'
+'use client'
+
+import Link from 'next/link'
 import BounceCards from '@/components/bits/BounceCards'
 import { Magnetic } from '@/components/Fx'
 import { Stagger, StaggerItem } from '@/components/Motion'
@@ -25,7 +27,6 @@ const STACK: readonly RenderName[] = ['viking-chorus', 'globe', 'first-webcam', 
 export default function CommunityPage() {
   return (
     <>
-      <title>Community · CWP Events</title>
       <PageHero
         label="05 / Community"
         title="Come hang out"
@@ -76,7 +77,7 @@ export default function CommunityPage() {
               <div>
                 <p className="text-soft">{item.body}</p>
                 {item.link && (
-                  <Link to={item.link.to} className="mt-3 inline-block text-[0.95rem] font-semibold text-forest underline underline-offset-4">
+                  <Link href={item.link.to} className="mt-3 inline-block text-[0.95rem] font-semibold text-forest underline underline-offset-4">
                     {item.link.label}
                   </Link>
                 )}
@@ -100,7 +101,7 @@ export default function CommunityPage() {
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="cb-pill cb-pill-leaf">
               Follow on Instagram<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <Link to={ROUTES.gallery} className="cb-pill cb-pill-line">
+            <Link href={ROUTES.gallery} className="cb-pill cb-pill-line">
               See the gallery
             </Link>
           </div>

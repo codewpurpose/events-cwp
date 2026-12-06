@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { lazy, Suspense, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { routeKey } from '@/lib/publicPath'
 import { MotionConfig, motion } from 'motion/react'
 import { IntroContext, phaseAtLeast } from '@/lib/intro'
 import { EASE_OUT } from '@/lib/motion'
@@ -11,11 +12,14 @@ import { PageCurtain, PageEnter, ScrollProgress } from './PageMotion'
 import { SmoothScroll } from './SmoothScroll'
 
 // First visits only, so it loads on its own instead of riding in every page's main bundle.
-const IntroScreen = lazy(() => import('./Intro').then((module) => ({ default: module.IntroScreen })))
+const IntroScreen = lazy(() => import('./Intro').then(
+  (module) => ({ default: module.IntroScreen }),
+  () => ({ default: () => null }),
+))
 
 /** Shared frame for every page: skip link, header, the page itself, footer, and the site-wide motion. */
-export function Layout() {
-  const { pathname } = useLocation()
+export function Layout({ children }: { readonly children: ReactNode }) {
+  const pathname = routeKey(usePathname())
   const phase = useIntroTimeline()
   const isHeaderIn = phaseAtLeast(phase, 'settle')
   return (
@@ -48,7 +52,7 @@ export function Layout() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Suspense fallback={<div className="min-h-svh" />}>
             <PageEnter pathKey={pathname}>
-              <Outlet />
+              {children}
             </PageEnter>
           </Suspense>
         </main>

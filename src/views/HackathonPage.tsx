@@ -1,3 +1,5 @@
+'use client'
+
 import { Magnetic, Spot } from '@/components/Fx'
 import { InterestButton } from '@/ui/InterestButton'
 import { Stagger, StaggerItem } from '@/components/Motion'
@@ -38,7 +40,6 @@ export default function HackathonPage() {
 
   return (
     <>
-      <title>Hackathon · CWP Events</title>
       <PageHero
         label="02 / Hackathon"
         title="Our first hackathon"
