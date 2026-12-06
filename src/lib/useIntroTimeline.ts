@@ -41,7 +41,7 @@ export function useIntroTimeline(): IntroPhase {
     // a slow download gives up waiting after a few seconds rather than hanging the page.
     const ready =
       phase === 'loading'
-        ? Promise.all([Promise.race([introStarted, sleep(FILM_START_TIMEOUT_MS)]), document.fonts?.ready])
+        ? Promise.race([Promise.all([introStarted, document.fonts?.ready]), sleep(FILM_START_TIMEOUT_MS)])
         : Promise.resolve()
     void ready.then(() => sleep(INTRO_TIMING[phase])).then(() => {
       if (!isCancelled) setPhase(nextPhase(phase))

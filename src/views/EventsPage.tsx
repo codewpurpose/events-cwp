@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Magnetic } from '@/components/Fx'
@@ -133,7 +135,6 @@ export default function EventsPage() {
   const state = useEvents()
   return (
     <>
-      <title>Events · CWP Events</title>
       <PageHero
         label="01 / Events"
         title="On the calendar"

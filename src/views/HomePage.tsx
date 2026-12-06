@@ -1,3 +1,5 @@
+'use client'
+
 import { formatEventDate, useEvents } from '@/lib/events'
 import { findHackathon } from '@/lib/hackathon'
 import { DiscordCta } from '@/sections/DiscordCta'
@@ -15,7 +17,6 @@ export default function HomePage() {
 
   return (
     <>
-      <title>CWP Events · CodeWithPurpose</title>
       <HomeHero dateLine={dateLine} />
       <Statement />
       <StillsStrip />

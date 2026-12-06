@@ -1,3 +1,5 @@
+'use client'
+
 import { lazy, Suspense, useState } from 'react'
 import { Magnetic } from '@/components/Fx'
 import { Stagger, StaggerItem } from '@/components/Motion'
@@ -29,7 +31,6 @@ const TAG_COLORS = ['bg-night text-cream', 'bg-leaf-wash text-moss', 'bg-sand te
 export default function GalleryPage() {
   return (
     <>
-      <title>Gallery · CWP Events</title>
       <PageHero
         label="04 / Gallery"
         title="The weird tech wing"

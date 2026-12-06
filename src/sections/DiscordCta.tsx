@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { BinaryField } from '@/components/BinaryField'
 import { Magnetic, RiseText, Shine, StarButton } from '@/components/Fx'
 import { SITE } from '@/lib/site'
@@ -38,7 +38,7 @@ export function DiscordCta({
             </Magnetic>
             {secondary && (
               <Magnetic>
-                <Link to={secondary.to} className="cb-pill cb-pill-line">
+                <Link href={secondary.to} className="cb-pill cb-pill-line">
                   {secondary.label}
                 </Link>
               </Magnetic>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { NAV_LINKS, ROUTES } from '@/lib/routes'
 import { Badge, Marquee } from '@/components/FxLoop'
 import { SITE } from '@/lib/site'
@@ -52,7 +52,7 @@ export function Footer() {
           <Column title="Events">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className={LINK}>
+                <Link href={link.to} className={LINK}>
                   {link.label}
                 </Link>
               </li>
@@ -85,7 +85,7 @@ export function Footer() {
         <div className="cb-rule flex flex-wrap items-center justify-between gap-3 py-6 text-[0.85rem] text-cream/55">
           <p>© {YEAR} CodeWithPurpose</p>
           <p>Times in {SITE.timeZoneLabel} unless noted</p>
-          <Link to={ROUTES.home} className="hover:text-leaf">
+          <Link href={ROUTES.home} className="hover:text-leaf">
             CWP Events home
           </Link>
         </div>

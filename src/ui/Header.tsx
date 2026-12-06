@@ -1,5 +1,7 @@
 import { useState, type KeyboardEvent } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { routeKey } from '@/lib/publicPath'
 import { NAV_LINKS, ROUTES } from '@/lib/routes'
 import { SITE } from '@/lib/site'
 import { CwpMark } from './icons'
@@ -19,7 +21,7 @@ function MenuIcon({ open }: { readonly open: boolean }) {
  * that opens a full-screen page list.
  */
 export function Header() {
-  const { pathname } = useLocation()
+  const pathname = routeKey(usePathname())
   // The page the menu was opened on. Navigating anywhere else closes it without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null)
   const menuOpen = openOn === pathname
@@ -33,7 +35,7 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-cream/85 backdrop-blur-md" onKeyDown={closeOnEscape}>
       <div className="cb-wrap grid h-16 grid-cols-[1fr_auto_1fr] items-center">
         <SocialLinks className="justify-self-start" />
-        <Link to={ROUTES.home} aria-label="CWP Events home" className="flex flex-col items-center gap-1 text-ink">
+        <Link href={ROUTES.home} aria-label="CWP Events home" className="flex flex-col items-center gap-1 text-ink">
           <CwpMark className="h-6 w-auto" />
           <Squares />
         </Link>
@@ -59,15 +61,14 @@ export function Header() {
           <ul className="cb-wrap flex min-h-full flex-col items-center justify-center gap-1 py-10 text-center">
             {[{ to: ROUTES.home, label: 'Home' }, ...NAV_LINKS].map((link, index) => (
               <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end
-                  className={({ isActive }) =>
-                    `cb-title inline-block py-1 text-[clamp(2.6rem,7vw,5rem)] transition-colors hover:text-forest ${isActive ? 'text-forest' : ''}`
-                  }
+                <Link
+                  href={link.to}
+                  onClick={close}
+                  aria-current={pathname === link.to ? 'page' : undefined}
+                  className={`cb-title inline-block py-1 text-[clamp(2.6rem,7vw,5rem)] transition-colors hover:text-forest ${pathname === link.to ? 'text-forest' : ''}`}
                 >
                   {index % 2 === 1 ? <em>{link.label}</em> : link.label}
-                </NavLink>
+                </Link>
               </li>
             ))}
             <li className="mt-8">

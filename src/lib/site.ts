@@ -1,8 +1,8 @@
 import { discordInviteUrl } from './discord'
 
-const INVITE_CODE = import.meta.env.VITE_DISCORD_INVITE?.trim() || 'afeacFvkwd'
+const INVITE_CODE = process.env.CWP_DISCORD_INVITE?.trim() || 'afeacFvkwd'
 /** The Google Form for "I'm interested" sign-ups. Empty hides the button until the form exists. */
-const INTEREST_FORM_URL = import.meta.env.VITE_INTEREST_FORM_URL?.trim() || ''
+const INTEREST_FORM_URL = process.env.CWP_INTEREST_FORM_URL?.trim() || ''
 
 /** Site-wide facts. Only real, verifiable details belong here. */
 export const SITE = {

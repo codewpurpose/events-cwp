@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { Spot } from '@/components/Fx'
 import { Stagger, StaggerItem } from '@/components/Motion'
 import { RenderMedia } from '@/components/RenderMedia'
@@ -50,7 +50,7 @@ export function Agenda({ dateLine }: { readonly dateLine: string | null }) {
           <ul className="mt-5">
             {PAGES.map((page, index) => (
               <li key={page.to} className="cb-rule first:border-t-0">
-                <Link to={page.to} data-cursor-label={page.title} className="cb-row-link group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-4">
+                <Link href={page.to} data-cursor-label={page.title} className="cb-row-link group relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-4">
                   <span className="font-mono text-xs text-cream/50">{String(index + 1).padStart(2, '0')}</span>
                   <span className="cb-row-text">
                     <span className="cb-display block text-[clamp(1.6rem,3vw,2.4rem)]">{page.title}</span>
