@@ -17,7 +17,7 @@ function MenuIcon({ open }: { readonly open: boolean }) {
 }
 
 /**
- * A quiet top bar: Discord, Instagram and interest-form icons on the left, the CWP mark centred, a round Menu button on the right
+ * A quiet top bar: Discord, Instagram and interest-form icons on the left, the CWP mark centred, a Register link and a round Menu button on the right
  * that opens a full-screen page list.
  */
 export function Header() {
@@ -39,12 +39,20 @@ export function Header() {
           <CwpMark className="h-6 w-auto" />
           <Squares />
         </Link>
+        <div className="flex items-center gap-2 justify-self-end sm:gap-3">
+        <Link
+          href={ROUTES.register}
+          aria-current={pathname === ROUTES.register ? 'page' : undefined}
+          className="cb-pill cb-pill-leaf min-h-9 gap-0 px-3 text-[0.8rem] sm:min-h-10 sm:px-4 sm:text-[0.85rem]"
+        >
+          Register<span className="hidden sm:inline">&nbsp;for the hackathon</span>
+        </Link>
         <button
           type="button"
           onClick={() => setOpenOn(menuOpen ? null : pathname)}
           aria-expanded={menuOpen}
           aria-controls="site-menu"
-          className="inline-flex cursor-pointer items-center gap-3 justify-self-end text-[0.8rem] font-semibold tracking-[0.06em] uppercase text-soft"
+          className="inline-flex cursor-pointer items-center gap-3 text-[0.8rem] font-semibold tracking-[0.06em] uppercase text-soft"
         >
           <span className="hidden sm:inline">{menuOpen ? 'Close' : 'Menu'}</span>
           <span className="sr-only sm:hidden">{menuOpen ? 'Close menu' : 'Open menu'}</span>
@@ -52,6 +60,7 @@ export function Header() {
             <MenuIcon open={menuOpen} />
           </span>
         </button>
+        </div>
       </div>
     </header>
 

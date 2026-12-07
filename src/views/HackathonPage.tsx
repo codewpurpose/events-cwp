@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { Magnetic, Spot } from '@/components/Fx'
 import { InterestButton } from '@/ui/InterestButton'
 import { Stagger, StaggerItem } from '@/components/Motion'
@@ -8,6 +9,7 @@ import { countdownText } from '@/lib/countdownText'
 import { formatEventDate, formatEventTime, useEvents, type CwpEvent } from '@/lib/events'
 import { HACKATHON_FACTS, HACKATHON_FAQ, HACKATHON_STEPS, HACKATHON_SUMMARY, findHackathon, hackathonPhase } from '@/lib/hackathon'
 import type { RenderName } from '@/lib/renders'
+import { ROUTES } from '@/lib/routes'
 import { SITE } from '@/lib/site'
 import { useNow } from '@/lib/useNow'
 import { PageHero, PageSection, SectionTitle } from '@/ui/PageHero'
@@ -49,7 +51,15 @@ export default function HackathonPage() {
         accent="viking-chorus"
         imageLabel="Mini Hackathon #01"
       >
-        <InterestButton className="cb-pill cb-pill-leaf" />
+        {SITE.registrationUrl ? (
+          <Magnetic>
+            <Link href={ROUTES.register} className="cb-pill cb-pill-leaf" data-cursor-label="Sign up">
+              Register <span aria-hidden="true">→</span>
+            </Link>
+          </Magnetic>
+        ) : (
+          <InterestButton className="cb-pill cb-pill-leaf" />
+        )}
         <Magnetic>
           <a href={SITE.discordUrl} target="_blank" rel="noopener noreferrer" className="cb-pill cb-pill-ink">
             Join our Discord<span className="sr-only"> (opens in a new tab)</span>

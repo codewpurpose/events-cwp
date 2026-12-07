@@ -28,6 +28,8 @@
   --color-leaf-wash: #e9f6e9;
   --color-line: rgb(30 60 44 / 0.14);
   --color-line-dark: rgb(252 244 232 / 0.16);
+  /* Form errors: a warm brick that sits with the paper palette (5.9:1 on paper). */
+  --color-brick: #a2402c;
 }
 
 @layer base {
@@ -359,6 +361,69 @@
     color: var(--color-leaf);
   }
 
+  /* Form fields: paper boxes with a dashed rule that turns solid forest on focus. */
+  .cb-input {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.375rem;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.7rem 0.95rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+
+  .cb-input::placeholder {
+    color: var(--color-quiet);
+  }
+
+  .cb-input:hover {
+    border-color: rgb(21 18 12 / 0.3);
+  }
+
+  .cb-input:focus {
+    outline: none;
+    border-color: var(--color-forest);
+    box-shadow: 0 0 0 3px rgb(57 117 84 / 0.18);
+  }
+
+  .cb-input[aria-invalid="true"] {
+    border-color: var(--color-brick);
+  }
+
+  /* Big tappable choices: a card per option, filled leaf when picked. */
+  .cb-choice {
+    display: flex;
+    height: 100%;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 0.2rem;
+    border-radius: 0.375rem;
+    border: 1.5px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.85rem 1rem;
+    transition: border-color 0.18s, background 0.18s, transform 0.12s;
+  }
+
+  .cb-choice:hover {
+    border-color: rgb(21 18 12 / 0.3);
+  }
+
+  .cb-choice:active {
+    transform: scale(0.98);
+  }
+
+  .cb-choice:has(input:checked) {
+    border-color: var(--color-forest);
+    background: var(--color-leaf-wash);
+  }
+
+  .cb-choice:has(input:focus-visible) {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
   /* Image tiles gain a little saturation and scale on hover. */
   .cb-photo img {
     filter: saturate(0.9);
@@ -378,6 +443,7 @@
     }
 
     .cb-pill:active,
+    .cb-choice:active,
     .cb-row-link:hover .cb-row-text,
     .cb-photo:hover img {
       transform: none;
