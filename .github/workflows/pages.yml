@@ -31,7 +31,7 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /events-cwp/
-          # Set under Settings > Secrets and variables > Actions > Variables. Empty keeps sign-ups closed.
+          # Optional override of the sign-up web app in src/lib/site.ts (Settings > Secrets and variables > Actions > Variables).
           NEXT_PUBLIC_REGISTRATION_URL: ${{ vars.REGISTRATION_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:

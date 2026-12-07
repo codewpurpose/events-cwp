@@ -8,11 +8,13 @@
  *   3. Deploy > New deployment > type "Web app".
  *        Execute as: Me.   Who has access: Anyone.
  *      Copy the web app URL (ends in /exec).
- *   4. In GitHub (codewpurpose/events-cwp): Settings > Secrets and variables > Actions > Variables,
- *      add REGISTRATION_URL = that URL. The next deploy opens the form.
- *      For local testing, put NEXT_PUBLIC_REGISTRATION_URL=<url> in .env.local instead.
+ *   4. Put that URL in DEFAULT_REGISTRATION_URL in src/lib/site.ts (or set a REGISTRATION_URL repo
+ *      variable in GitHub, which overrides it). The next deploy sends sign-ups there.
  *
- * To close sign-ups later, delete the variable (or set ACCEPTING below to false and redeploy).
+ * The live copy runs in the "CWP Hackathon Registrations" sheet. Keep it the same as this file.
+ *
+ * To close sign-ups, set ACCEPTING below to false and deploy a new version (see below). The form
+ * then tells people sign-ups aren't open.
  *
  * Each person can register once: a second sign-up with an email or Discord username already in the
  * sheet is refused, and the site tells them they're already registered. To let someone redo theirs,
