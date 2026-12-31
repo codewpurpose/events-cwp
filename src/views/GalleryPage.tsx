@@ -6,6 +6,7 @@ import { Stagger, StaggerItem } from '@/components/Motion'
 import { EXHIBITS } from '@/data/exhibits'
 import { hasFinePointer, prefersReducedMotion } from '@/lib/motion'
 import { SITE } from '@/lib/site'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { PageHero } from '@/ui/PageHero'
 import { PhotoTile } from '@/ui/PhotoTile'
 
@@ -13,7 +14,8 @@ import { PhotoTile } from '@/ui/PhotoTile'
 const RenderCarousel = lazy(() => import('@/sections/gallery/RenderCarousel'))
 
 function Carousel() {
-  const [isOn] = useState(() => hasFinePointer() && !prefersReducedMotion())
+  const isStatic = useIsStaticRender()
+  const [isOn] = useState(() => !isStatic && hasFinePointer() && !prefersReducedMotion())
   if (!isOn) return null
   return (
     <section aria-label="Exhibit wall" className="pb-4">

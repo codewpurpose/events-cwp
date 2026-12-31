@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { Magnetic, Spot } from '@/components/Fx'
 import { InterestButton } from '@/ui/InterestButton'
 import { Stagger, StaggerItem } from '@/components/Motion'
@@ -8,7 +9,9 @@ import { countdownText } from '@/lib/countdownText'
 import { formatEventDate, formatEventTime, useEvents, type CwpEvent } from '@/lib/events'
 import { HACKATHON_FACTS, HACKATHON_FAQ, HACKATHON_STEPS, HACKATHON_SUMMARY, findHackathon, hackathonPhase } from '@/lib/hackathon'
 import type { RenderName } from '@/lib/renders'
+import { ROUTES } from '@/lib/routes'
 import { SITE } from '@/lib/site'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { useNow } from '@/lib/useNow'
 import { PageHero, PageSection, SectionTitle } from '@/ui/PageHero'
 
@@ -20,7 +23,8 @@ const FACT_SURFACES = ['bg-night text-cream cb-dark', 'bg-leaf-wash text-ink', '
 
 /** Shown only once the sheet has a real date for the hackathon. */
 function WhenBlock({ event, now }: { readonly event: CwpEvent; readonly now: Date }) {
-  const countdown = countdownText(event.start, event.end, now)
+  const isStatic = useIsStaticRender()
+  const countdown = isStatic ? null : countdownText(event.start, event.end, now)
   return (
     <div className="cb-panel mb-4 bg-leaf-wash p-6 text-ink md:p-8">
       <p className="cb-label text-fern">When</p>
@@ -49,17 +53,29 @@ export default function HackathonPage() {
         accent="viking-chorus"
         imageLabel="Mini Hackathon #01"
       >
-        <InterestButton className="cb-pill cb-pill-leaf" />
+        {SITE.registrationUrl ? (
+          <Magnetic>
+            <Link href={ROUTES.register} className="cb-pill cb-pill-leaf" data-cursor-label="Sign up">
+              Register <span aria-hidden="true">→</span>
+            </Link>
+          </Magnetic>
+        ) : (
+          <InterestButton className="cb-pill cb-pill-leaf" />
+        )}
         <Magnetic>
           <a href={SITE.discordUrl} target="_blank" rel="noopener noreferrer" className="cb-pill cb-pill-ink">
             Join our Discord<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </Magnetic>
-        <Magnetic>
-          <a href="#faq" className="cb-pill cb-pill-line">
-            {dated ? 'Questions' : 'Date coming soon'}
-          </a>
-        </Magnetic>
+        {dated ? (
+          <Magnetic>
+            <a href="#faq" className="cb-pill cb-pill-line">
+              Questions
+            </a>
+          </Magnetic>
+        ) : (
+          <p className="inline-flex min-h-11 items-center px-3 text-[0.95rem] font-semibold text-soft">Date coming soon</p>
+        )}
       </PageHero>
 
       <section aria-labelledby="facts-title" className="cb-wrap pt-6 md:pt-10">

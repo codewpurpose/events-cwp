@@ -20,11 +20,14 @@ export const metadata: Metadata = {
 // oxlint-disable-next-line react/only-export-components -- Next App Router requires this export in the layout.
 export const viewport: Viewport = { themeColor: '#f4f3eb', colorScheme: 'light' }
 
+/** "Now" for the still version of each page. */
+const BUILT_AT = Date.now()
+
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <EventsFrame>{children}</EventsFrame>
+        <EventsFrame builtAt={BUILT_AT}>{children}</EventsFrame>
       </body>
     </html>
   )

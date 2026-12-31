@@ -13,6 +13,7 @@ import {
   type CwpEvent,
 } from '@/lib/events'
 import { fallbackRender, loopReel, renderFromUrl } from '@/lib/renders'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { cn } from '@/lib/utils'
 
 const IMAGE_SIZES = '(min-width: 1024px) 16rem, 60vw'
@@ -123,8 +124,10 @@ interface EventCardProps {
 /** One event on the schedule: a full-width row between dashed rules, with a name-tagged image. */
 export function EventCard({ event, now }: EventCardProps) {
   const [notice, setNotice] = useState<string | null>(null)
-  const live = isLive(event, now)
-  const localTime = formatLocalTime(event, visitorTimeZone())
+  // The still version is read long after it was built, by visitors in any time zone.
+  const isStatic = useIsStaticRender()
+  const live = !isStatic && isLive(event, now)
+  const localTime = isStatic ? null : formatLocalTime(event, visitorTimeZone())
 
   const handleIcs = () =>
     setNotice(

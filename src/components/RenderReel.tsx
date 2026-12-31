@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useInView } from 'motion/react'
 import { RenderMedia } from '@/components/RenderMedia'
 import { EASE_OUT, prefersReducedMotion } from '@/lib/motion'
 import type { RenderName } from '@/lib/renders'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { cn } from '@/lib/utils'
 
 /** How long each video holds before the next one fades in, in ms. */
@@ -24,7 +25,8 @@ export function RenderReel({ names, sizes, className }: RenderReelProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { margin: '120px' })
   const [index, setIndex] = useState(0)
-  const [canCycle] = useState(() => names.length > 1 && !prefersReducedMotion())
+  const isStatic = useIsStaticRender()
+  const [canCycle] = useState(() => !isStatic && names.length > 1 && !prefersReducedMotion())
 
   useEffect(() => {
     if (!canCycle || !isInView) return undefined

@@ -9,11 +9,12 @@ import ShinyText from '@/components/bits/ShinyText'
 import SplitText from '@/components/bits/SplitText'
 import SpotlightCard from '@/components/bits/SpotlightCard'
 import StarBorder from '@/components/bits/StarBorder'
+import { useIsStaticRender } from '@/lib/staticRender'
 
 /*
  * React Bits effects, set up once in CWP colours and timings so every page uses them the same way.
  * Each effect keeps its text in the DOM for screen readers and settles to plain text under
- * reduced motion.
+ * reduced motion. In the still version of the page the text effects are just their text.
  */
 
 /** Buttons lean toward the pointer a little before you reach them. */
@@ -27,6 +28,7 @@ export function Magnetic({ children, className }: { readonly children: ReactNode
 
 /** Small mono labels scramble through 0s and 1s, then settle, when they scroll into view. */
 export function DecodeLabel({ text, className }: { readonly text: string; readonly className?: string }) {
+  if (useIsStaticRender()) return <span className={className}>{text}</span>
   return (
     <DecryptedText
       text={text}
@@ -43,6 +45,7 @@ export function DecodeLabel({ text, className }: { readonly text: string; readon
 
 /** A soft light sweeps across the text now and then. */
 export function Shine({ text, className, dark = false }: { readonly text: string; readonly className?: string; readonly dark?: boolean }) {
+  if (useIsStaticRender()) return <span className={className}>{text}</span>
   return (
     <ShinyText
       text={text}
@@ -57,11 +60,13 @@ export function Shine({ text, className, dark = false }: { readonly text: string
 
 /** A number counts up from zero the first time it is seen. */
 export function Count({ to, suffix = '', className }: { readonly to: number; readonly suffix?: string; readonly className?: string }) {
+  if (useIsStaticRender()) return <span className={className}>{`${to}${suffix}`}</span>
   return <CountUp to={to} suffix={suffix} duration={1.6} className={className} />
 }
 
 /** A short word swaps for the next one every few seconds. */
 export function Rotate({ words, className }: { readonly words: readonly string[]; readonly className?: string }) {
+  if (useIsStaticRender()) return <span className={className}>{words[0]}</span>
   return (
     <RotatingText
       texts={[...words]}
@@ -93,15 +98,17 @@ export function RiseText({
   readonly id?: string
 }) {
   const Tag = tag
+  const isStatic = useIsStaticRender()
   return (
     <Tag id={id} className={className}>
-      <SplitText text={text} tag="span" splitType="words, chars" delay={18} duration={0.9} textAlign="inherit" rootMargin="-40px" />
+      {isStatic ? text : <SplitText text={text} tag="span" splitType="words, chars" delay={18} duration={0.9} textAlign="inherit" rootMargin="-40px" />}
     </Tag>
   )
 }
 
 /** Words drift in from a blur, one after another. For sentences rather than titles. */
 export function BlurIn({ text, className }: { readonly text: string; readonly className?: string }) {
+  if (useIsStaticRender()) return <span className={className}>{text}</span>
   return <BlurText text={text} animateBy="words" direction="bottom" delay={60} stepDuration={0.4} blur={8} distance={24} className={className} />
 }
 
