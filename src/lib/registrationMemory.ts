@@ -2,8 +2,8 @@ import { useSyncExternalStore } from 'react'
 
 /*
  * Remembers on this device that someone has registered, so coming back shows "You're already
- * signed up" instead of a blank form. The sign-up sheet is what really stops repeats (it refuses a
- * second email or Discord username); this just saves people from filling the form in again.
+ * signed up" instead of a blank form. The sign-up sheet is what really stops repeats (it doesn't
+ * save a second one with the same email or Discord username); this just saves people from filling the form in again.
  */
 
 const STORAGE_KEY = 'cwp-hackathon-registered'

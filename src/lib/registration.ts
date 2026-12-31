@@ -158,10 +158,11 @@ export function registrationPayload(values: RegistrationValues, submittedAt: Dat
   }
 }
 
-/** 'duplicate': the sheet already has this email or Discord username. */
-export type RegistrationResult = 'sent' | 'duplicate' | 'spam' | 'closed' | 'failed'
+/** 'busy': the sheet is taking too many sign-ups right now, so try again shortly. */
+export type RegistrationResult = 'sent' | 'spam' | 'closed' | 'busy' | 'failed'
 
-const REPLY_RESULTS: Readonly<Record<string, RegistrationResult>> = { duplicate: 'duplicate', closed: 'closed' }
+/** 'duplicate' is only sent by older copies of the script. It counts as sent, so the form never says who has registered. */
+const REPLY_RESULTS: Readonly<Record<string, RegistrationResult>> = { duplicate: 'sent', closed: 'closed', busy: 'busy' }
 
 /** The Apps Script reply, `{ ok, reason }`, turned into a result. Anything unreadable counts as failed. */
 async function readReply(response: Response): Promise<RegistrationResult> {

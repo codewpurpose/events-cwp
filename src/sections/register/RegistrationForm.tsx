@@ -67,7 +67,7 @@ export function RegistrationForm() {
     }
     setStatus('sending')
     const result = await submitRegistration(SITE.registrationUrl, answers)
-    if (result === 'sent' || result === 'duplicate') rememberRegistration(answers.name)
+    if (result === 'sent') rememberRegistration(answers.name)
     setStatus(result)
   }
 
@@ -79,24 +79,24 @@ export function RegistrationForm() {
   }
 
   if (status === 'sent' || status === 'spam') return <RegistrationDone name={values.name.trim()} onRegisterAnother={registerSomeoneElse} />
-  if (status === 'duplicate' || (status === 'editing' && remembered !== null)) {
-    return <RegistrationDone variant="already" name={remembered ?? values.name.trim()} onRegisterAnother={registerSomeoneElse} />
+  if (status === 'editing' && remembered !== null) {
+    return <RegistrationDone variant="already" name={remembered} onRegisterAnother={registerSomeoneElse} />
   }
 
   const isMinor = needsGuardian(values)
   const errorCount = Object.values(errors).filter(Boolean).length
 
   return (
-    <form ref={formRef} noValidate onSubmit={handleSubmit} aria-label="Hackathon registration">
+    <form ref={formRef} method="post" noValidate onSubmit={handleSubmit} aria-label="Hackathon registration">
       <FormStep number="01" title="About you">
         <div className="grid gap-6 sm:grid-cols-2">
           <TextField id="name" label="Your name" autoComplete="name" value={values.name} onValue={set('name')} error={errors.name} maxLength={80} />
           <TextField id="age" label="Your age" inputMode="numeric" value={values.age} onValue={set('age')} error={errors.age} hint="The hackathon is for ages 13 and up." maxLength={3} />
         </div>
-        <TextField id="email" type="email" label="Email" autoComplete="email" value={values.email} onValue={set('email')} error={errors.email} hint="We'll send the date and joining details here." />
+        <TextField id="email" type="email" label="Email" autoComplete="email" value={values.email} onValue={set('email')} error={errors.email} hint="We'll send the date and joining details here." maxLength={254} />
         <div className="grid gap-6 sm:grid-cols-2">
           <TextField id="discord" label="Discord username" autoComplete="off" spellCheck={false} value={values.discord} onValue={set('discord')} error={errors.discord} hint="The hackathon runs on our Discord." placeholder="coolcoder_42" />
-          <TextField id="timeZone" label="Time zone or city" value={values.timeZone} onValue={set('timeZone')} onFocus={() => values.timeZone || set('timeZone')(deviceTimeZone())} error={errors.timeZone} hint="So we can plan times that work. We fill in your device's." />
+          <TextField id="timeZone" label="Time zone or city" value={values.timeZone} onValue={set('timeZone')} onFocus={() => values.timeZone || set('timeZone')(deviceTimeZone())} error={errors.timeZone} hint="So we can plan times that work. We fill in your device's." maxLength={100} />
         </div>
         <DiscordJoin joined={values.joinedDiscord} onJoined={set('joinedDiscord')} error={errors.joinedDiscord} />
       </FormStep>
@@ -118,7 +118,7 @@ export function RegistrationForm() {
           <p className="text-soft">Because you're under 18, we need a parent or guardian to know you're taking part. We'll only email them about the hackathon.</p>
           <div className="grid gap-6 sm:grid-cols-2">
             <TextField id="guardianName" label="Their name" value={values.guardianName} onValue={set('guardianName')} error={errors.guardianName} maxLength={80} />
-            <TextField id="guardianEmail" type="email" label="Their email" value={values.guardianEmail} onValue={set('guardianEmail')} error={errors.guardianEmail} />
+            <TextField id="guardianEmail" type="email" label="Their email" value={values.guardianEmail} onValue={set('guardianEmail')} error={errors.guardianEmail} maxLength={254} />
           </div>
           <CheckField id="guardianConsent" checked={values.guardianConsent} onCheck={set('guardianConsent')} error={errors.guardianConsent}>
             My parent or guardian knows about this and says I can take part.
@@ -145,6 +145,7 @@ export function RegistrationForm() {
       <div className="cb-rule flex flex-wrap items-center justify-between gap-4 pt-8">
         <p role="status" className="text-[0.95rem] text-soft">
           {status === 'closed' && <span className="font-semibold text-brick">Sign-ups aren&rsquo;t open yet. Join the Discord to hear the moment they are.</span>}
+          {status === 'busy' && <span className="font-semibold text-brick">Lots of people are signing up right now. Wait a minute, then press Register again.</span>}
           {status === 'failed' && <span className="font-semibold text-brick">That didn&rsquo;t send. Check your connection and try again, or email {SITE.email}.</span>}
           {status === 'editing' && errorCount > 0 && <span className="font-semibold text-brick">{errorCount === 1 ? 'One answer needs' : `${errorCount} answers need`} a fix above.</span>}
           {status === 'editing' && errorCount === 0 && 'We only use this to run the hackathon.'}

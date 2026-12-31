@@ -7,7 +7,7 @@ import { DiscordIcon } from '@/ui/icons'
 
 interface RegistrationDoneProps {
   readonly name: string
-  /** 'new': just registered. 'already': this device or the sheet already has their sign-up. */
+  /** 'new': just registered. 'already': this device already has their sign-up. */
   readonly variant?: 'new' | 'already'
   /** Clears this device's sign-up so a brother, sister or friend can use the form. */
   readonly onRegisterAnother?: () => void
@@ -18,7 +18,7 @@ const COPY = {
     label: 'You’re in',
     lead: 'Thanks',
     tail: 'See you there.',
-    body: 'We’ve saved your spot. The date and joining details go out by email and in our Discord first, so make sure you’re in the server.',
+    body: 'We’ve saved your spot. The date and joining details go out by email and in our Discord first, so make sure you’re in the server. If you had registered before, we keep your first sign-up.',
   },
   already: {
     label: 'Already registered',

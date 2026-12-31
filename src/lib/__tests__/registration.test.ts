@@ -125,9 +125,14 @@ describe('submitRegistration', () => {
     expect(JSON.parse(String(init?.body)).discord).toBe('sam_codes')
   })
 
-  it('reports someone who has already registered', async () => {
+  it('treats a repeat sign-up like a new one, so the form never says who has registered', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ ok: false, reason: 'duplicate' }))
-    expect(await submitRegistration('https://example.com/exec', adult)).toBe('duplicate')
+    expect(await submitRegistration('https://example.com/exec', adult)).toBe('sent')
+  })
+
+  it('reports a busy sheet', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ ok: false, reason: 'busy' }))
+    expect(await submitRegistration('https://example.com/exec', adult)).toBe('busy')
   })
 
   it('reports sign-ups closed by the sheet', async () => {
@@ -137,7 +142,7 @@ describe('submitRegistration', () => {
 
   it('treats any other refusal or an unreadable reply as failed', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(reply({ ok: false, reason: 'missing fields' }))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(reply({ ok: false, reason: 'invalid' }))
     expect(await submitRegistration('https://example.com/exec', adult)).toBe('failed')
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('<html>Sign in</html>'))
     expect(await submitRegistration('https://example.com/exec', adult)).toBe('failed')
