@@ -20,12 +20,14 @@ function Column({ title, children }: { readonly title: string; readonly children
   return (
     <div>
       <h3 className="cb-label mb-4 text-cream/55">{title}</h3>
-      <ul className="space-y-2 text-[0.95rem]">{children}</ul>
+      <ul className="text-[0.95rem]">{children}</ul>
     </div>
   )
 }
 
-const LINK = 'text-cream/85 transition-colors hover:text-leaf'
+/** At least 44px each way, so links are easy to tap. */
+const TAP_TARGET = 'inline-flex min-h-11 min-w-11 items-center'
+const LINK = `${TAP_TARGET} text-cream/85 transition-colors hover:text-leaf`
 
 /** Deep moss closing block: a line about CWP, link columns, the mark. */
 export function Footer() {
@@ -47,7 +49,7 @@ export function Footer() {
             Free coding events from CodeWithPurpose, a student-run nonprofit making tech education free and accessible for
             everyone, everywhere.
           </p>
-          <a href={`mailto:${SITE.email}`} className="mt-5 inline-block text-[0.95rem] text-leaf underline underline-offset-4">
+          <a href={`mailto:${SITE.email}`} className={`${TAP_TARGET} mt-2 text-[0.95rem] text-leaf underline underline-offset-4`}>
             {SITE.email}
           </a>
         </div>
@@ -72,12 +74,12 @@ export function Footer() {
           </Column>
           <Column title="Community">
             <li>
-              <a href={SITE.discordUrl} target="_blank" rel="noopener noreferrer" className={`${LINK} inline-flex items-center gap-2`}>
+              <a href={SITE.discordUrl} target="_blank" rel="noopener noreferrer" className={`${LINK} gap-2`}>
                 <DiscordIcon className="h-4 w-4" /> Discord
               </a>
             </li>
             <li>
-              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className={`${LINK} inline-flex items-center gap-2`}>
+              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className={`${LINK} gap-2`}>
                 <InstagramIcon className="h-4 w-4" /> Instagram
               </a>
             </li>
@@ -88,7 +90,7 @@ export function Footer() {
         <div className="cb-rule flex flex-wrap items-center justify-between gap-3 py-6 text-[0.85rem] text-cream/55">
           <p>© {year} CodeWithPurpose</p>
           <p>Times in {SITE.timeZoneLabel} unless noted</p>
-          <Link href={ROUTES.home} className="hover:text-leaf">
+          <Link href={ROUTES.home} className={`${TAP_TARGET} hover:text-leaf`}>
             CWP Events home
           </Link>
         </div>

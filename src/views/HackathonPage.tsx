@@ -57,11 +57,15 @@ export default function HackathonPage() {
             Join our Discord<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </Magnetic>
-        <Magnetic>
-          <a href="#faq" className="cb-pill cb-pill-line">
-            {dated ? 'Questions' : 'Date coming soon'}
-          </a>
-        </Magnetic>
+        {dated ? (
+          <Magnetic>
+            <a href="#faq" className="cb-pill cb-pill-line">
+              Questions
+            </a>
+          </Magnetic>
+        ) : (
+          <p className="inline-flex min-h-11 items-center px-3 text-[0.95rem] font-semibold text-soft">Date coming soon</p>
+        )}
       </PageHero>
 
       <section aria-labelledby="facts-title" className="cb-wrap pt-6 md:pt-10">
