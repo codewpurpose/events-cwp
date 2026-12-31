@@ -3,6 +3,7 @@ export const ROUTES = {
   home: '/',
   events: '/events',
   hackathon: '/hackathon',
+  register: '/hackathon/register',
   gallery: '/gallery',
   community: '/community',
 } as const
