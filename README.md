@@ -1,6 +1,6 @@
 # CWP Events
 
-The CodeWithPurpose events site runs on the Next.js App Router and exports to static HTML for GitHub Pages. The home, events, hackathon, gallery, and community pages have independent, directly reachable routes. The original browser-side event schedule, countdowns, media, and first-visit animation run after the static page loads.
+The CodeWithPurpose events site runs on the Next.js App Router and exports to static HTML. The home, events, hackathon, gallery, and community pages have independent, directly reachable routes. The original browser-side event schedule, countdowns, media, and first-visit animation run after the static page loads; without JavaScript, each page still shows its content.
 
 ## Development
 
@@ -16,14 +16,14 @@ npm run build
 npm run preview
 ```
 
-The production build is written to `out/`. To preview the exact GitHub Pages path:
+The production build is written to `out/`. To preview the site under a sub-path:
 
 ```sh
 BASE_PATH=/events-cwp/ npm run build
 BASE_PATH=/events-cwp/ npm run preview
 ```
 
-Pages publishes the static export from `.github/workflows/pages.yml`. Each page is exported under its own directory, so bookmarks and refreshes do not require routing through the 404 page.
+GitHub Actions checks every pull request and every push to `main` (`.github/workflows/pages.yml`): lint, tests, typecheck and build. It does not publish the site. Each page is exported under its own directory, so bookmarks and refreshes do not require routing through the 404 page.
 
 ## Public configuration
 
