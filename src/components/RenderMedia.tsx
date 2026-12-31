@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { RenderImage } from '@/components/RenderImage'
 import { prefersReducedMotion } from '@/lib/motion'
 import { RENDERS, hasLoop, loopSrc, renderSrc, type RenderName } from '@/lib/renders'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { cn } from '@/lib/utils'
 
 interface RenderMediaProps {
@@ -22,15 +23,16 @@ function shouldStayStill(): boolean {
 /**
  * A render that moves: the silent loop cut from the same shot, playing only while it is on
  * screen, with the still as its poster. Renders without a loop, Save-Data and reduced motion
- * all get the plain still.
+ * all get the plain still. The still version of the page shows only the poster.
  */
 export function RenderMedia({ name, sizes, className, priority = false, decorative = false }: RenderMediaProps) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [isStill] = useState(() => !hasLoop(name) || shouldStayStill())
+  const isStatic = useIsStaticRender()
+  const [isStill] = useState(() => !hasLoop(name) || (!isStatic && shouldStayStill()))
 
   useEffect(() => {
     const video = ref.current
-    if (!video || typeof IntersectionObserver !== 'function') return undefined
+    if (isStatic || !video || typeof IntersectionObserver !== 'function') return undefined
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -43,7 +45,7 @@ export function RenderMedia({ name, sizes, className, priority = false, decorati
     )
     observer.observe(video)
     return () => observer.disconnect()
-  }, [])
+  }, [isStatic])
 
   if (isStill) {
     return <RenderImage name={name} sizes={sizes} className={className} priority={priority} decorative={decorative} />
@@ -57,7 +59,7 @@ export function RenderMedia({ name, sizes, className, priority = false, decorati
       muted
       loop
       playsInline
-      preload={priority ? 'auto' : 'metadata'}
+      preload={isStatic ? 'none' : priority ? 'auto' : 'metadata'}
       poster={renderSrc(name, 540)}
       aria-hidden={decorative || undefined}
       aria-label={decorative ? undefined : info.alt}
@@ -66,8 +68,12 @@ export function RenderMedia({ name, sizes, className, priority = false, decorati
       className={cn('object-cover', className)}
       style={style}
     >
-      <source src={loopSrc(name, 'webm')} type="video/webm" />
-      <source src={loopSrc(name, 'mp4')} type="video/mp4" />
+      {!isStatic && (
+        <>
+          <source src={loopSrc(name, 'webm')} type="video/webm" />
+          <source src={loopSrc(name, 'mp4')} type="video/mp4" />
+        </>
+      )}
     </video>
   )
 }

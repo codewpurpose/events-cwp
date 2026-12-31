@@ -9,6 +9,7 @@ import { formatEventDate, formatEventTime, useEvents, type CwpEvent } from '@/li
 import { HACKATHON_FACTS, HACKATHON_FAQ, HACKATHON_STEPS, HACKATHON_SUMMARY, findHackathon, hackathonPhase } from '@/lib/hackathon'
 import type { RenderName } from '@/lib/renders'
 import { SITE } from '@/lib/site'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { useNow } from '@/lib/useNow'
 import { PageHero, PageSection, SectionTitle } from '@/ui/PageHero'
 
@@ -20,7 +21,8 @@ const FACT_SURFACES = ['bg-night text-cream cb-dark', 'bg-leaf-wash text-ink', '
 
 /** Shown only once the sheet has a real date for the hackathon. */
 function WhenBlock({ event, now }: { readonly event: CwpEvent; readonly now: Date }) {
-  const countdown = countdownText(event.start, event.end, now)
+  const isStatic = useIsStaticRender()
+  const countdown = isStatic ? null : countdownText(event.start, event.end, now)
   return (
     <div className="cb-panel mb-4 bg-leaf-wash p-6 text-ink md:p-8">
       <p className="cb-label text-fern">When</p>

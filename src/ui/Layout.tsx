@@ -9,6 +9,7 @@ import { CursorEffects } from './Cursor'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { PageCurtain, PageEnter, ScrollProgress } from './PageMotion'
+import { SkipLink } from './SkipLink'
 import { SmoothScroll } from './SmoothScroll'
 
 // First visits only, so it loads on its own instead of riding in every page's main bundle.
@@ -34,12 +35,7 @@ export function Layout({ children }: { readonly children: ReactNode }) {
       <ScrollProgress />
       <PageCurtain pathKey={pathname} />
       <CursorEffects>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-leaf focus:px-4 focus:py-3 focus:text-sm focus:text-ink"
-        >
-          Skip to main content
-        </a>
+        <SkipLink />
         <motion.div
           initial={false}
           // Opacity only: a transform here would trap the header's fixed menu overlay inside this box.

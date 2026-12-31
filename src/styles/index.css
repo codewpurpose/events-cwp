@@ -90,6 +90,27 @@
       scroll-behavior: auto;
     }
   }
+
+  /* Covers the still page from the HTML until the interactive one takes over (see EventsFrame),
+     so the entrance doesn't flash. Lifts by itself after 4s in case the scripts never load. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    html:not([data-ready]) body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      background: var(--color-night);
+      animation: cb-uncover 0.3s ease 4s forwards;
+    }
+  }
+
+  @keyframes cb-uncover {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
 }
 
 @layer components {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ElementType, type ReactNode } from 'react'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { cn } from '@/lib/utils'
 
 interface RevealProps {
@@ -16,6 +17,7 @@ interface RevealProps {
  */
 export function Reveal({ children, className, as: Tag = 'div', delay = 0 }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
+  const isStatic = useIsStaticRender()
 
   useEffect(() => {
     const node = ref.current
@@ -37,7 +39,7 @@ export function Reveal({ children, className, as: Tag = 'div', delay = 0 }: Reve
   }, [])
 
   return (
-    <Tag ref={ref} className={cn('cb-reveal', className)} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
+    <Tag ref={ref} className={cn('cb-reveal', isStatic && 'is-in', className)} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
       {children}
     </Tag>
   )

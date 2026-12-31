@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react'
 import { EASE_OUT } from '@/lib/motion'
+import { useIsStaticRender } from '@/lib/staticRender'
 import { cn } from '@/lib/utils'
 
 interface ParallaxProps {
@@ -32,13 +33,14 @@ export function Parallax({ children, className, speed = -60, delay = 0, isHeld =
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const raw = useTransform(scrollYProgress, [0, 1], [-speed, speed])
   const y = useSpring(raw, { stiffness: 120, damping: 24, mass: 0.4 })
-  const isShown = isInView && !isHeld
+  const isStatic = useIsStaticRender()
+  const isShown = isStatic || (isInView && !isHeld)
   return (
     <motion.div
       ref={ref}
       className={className}
-      style={{ y }}
-      initial={PARALLAX_FROM[from]}
+      style={isStatic ? undefined : { y }}
+      initial={isStatic ? false : PARALLAX_FROM[from]}
       animate={isShown ? PARALLAX_SHOWN : PARALLAX_FROM[from]}
       transition={{ duration: from === 'depth' ? 1.4 : 1.1, ease: EASE_OUT, delay: isShown ? delay : 0 }}
     >

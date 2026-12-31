@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { NAV_LINKS, ROUTES } from '@/lib/routes'
 import { Badge, Marquee } from '@/components/FxLoop'
 import { SITE } from '@/lib/site'
+import { useStaticBuildTime } from '@/lib/staticRender'
 import { CwpMark, DiscordIcon, InstagramIcon } from './icons'
 
 const ORG_LINKS: readonly { readonly href: string; readonly label: string }[] = [
@@ -13,7 +14,7 @@ const ORG_LINKS: readonly { readonly href: string; readonly label: string }[] = 
 ]
 
 /** Read once at load; the footer doesn't need to tick over at midnight on New Year's. */
-const YEAR = new Date().getFullYear()
+const LOADED_AT = Date.now()
 
 function Column({ title, children }: { readonly title: string; readonly children: ReactNode }) {
   return (
@@ -28,6 +29,8 @@ const LINK = 'text-cream/85 transition-colors hover:text-leaf'
 
 /** Deep moss closing block: a line about CWP, link columns, the mark. */
 export function Footer() {
+  // UTC, so the year in the HTML can't differ from the one the browser works out.
+  const year = new Date(useStaticBuildTime() ?? LOADED_AT).getUTCFullYear()
   return (
     <footer className="cb-dark overflow-hidden bg-night text-cream">
       <div className="border-b border-line-dark py-5 text-leaf/90">
@@ -83,7 +86,7 @@ export function Footer() {
       </div>
       <div className="cb-wrap">
         <div className="cb-rule flex flex-wrap items-center justify-between gap-3 py-6 text-[0.85rem] text-cream/55">
-          <p>© {YEAR} CodeWithPurpose</p>
+          <p>© {year} CodeWithPurpose</p>
           <p>Times in {SITE.timeZoneLabel} unless noted</p>
           <Link href={ROUTES.home} className="hover:text-leaf">
             CWP Events home
